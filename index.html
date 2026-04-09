@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capas de la Geosfera - Sección Cónica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Fondo claro enciclopedia */
+            color: #334155;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* --- Estilos del SVG Interactivo --- */
+        .layer-path {
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        /* Efecto al pasar el cursor */
+        .layer-path:hover, .layer-path.active {
+            filter: brightness(1.15) saturate(1.2) drop-shadow(0px 10px 15px rgba(0,0,0,0.3));
+            stroke: #ffffff;
+            stroke-width: 4px;
+            cursor: pointer;
+        }
+
+        /* Elementos de texto del diagrama */
+        .diagram-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            fill: #475569;
+            letter-spacing: 0.05em;
+        }
+
+        .depth-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-style: italic;
+            fill: rgba(255, 255, 255, 0.85);
+            text-shadow: 0px 1px 2px rgba(0,0,0,0.8);
+            pointer-events: none; /* Evita que bloquee el hover de la capa */
+        }
+
+        /* Líneas indicadoras */
+        .indicator-line {
+            stroke: #475569;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* --- Panel de Información --- */
+        .info-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            transition: border-color 0.4s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 md:p-8">
+
+    <header class="text-center w-full max-w-5xl mb-6 mt-2">
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-3 uppercase tracking-tight">
+            Capas de la <span class="text-blue-600">Geosfera</span>
+        </h1>
+        <p class="text-slate-500 text-lg max-w-2xl mx-auto">
+            Explora la estructura interna de la Tierra a través de esta sección transversal. Haz clic en las diferentes capas para obtener información detallada.
+        </p>
+    </header>
+
+    <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        
+        <!-- Gráfico Vectorial (SVG) - Diseño Cónico -->
+        <div class="relative w-full flex justify-center drop-shadow-xl">
+            <!-- viewBox ampliado para acomodar los textos laterales -->
+            <svg id="earth-svg" viewBox="0 0 800 600" class="w-full max-w-[700px] h-auto overflow-visible">
+                
+                <!-- Sombras y Filtros -->
+                <defs>
+                    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                        <feDropShadow dx="0" dy="15" stdDeviation="15" flood-opacity="0.2" />
+                    </filter>
+                </defs>
+
+                <!-- Fondo Océano y Montañas (Superficie) -->
+                <path d="M 200 70 Q 400 40 600 70 Z" fill="#38bdf8" /> <!-- Océano -->
+                <path d="M 260 70 L 320 15 L 360 45 L 400 5 L 450 45 L 500 25 L 550 70 Z" fill="#475569" /> <!-- Montañas -->
+                <!-- Picos nevados -->
+                <path d="M 320 15 L 333 30 L 307 30 Z M 400 5 L 418 25 L 382 25 Z" fill="#f8fafc" />
+
+                <!-- ================= CAPAS INTERACTIVAS ================= -->
+                <!-- 1. Corteza -->
+                <path id="corteza" class="layer-path" d="M 200 70 Q 400 95 600 70 L 587.5 100 Q 400 120 212.5 100 Z" fill="#78716c" stroke="#292524" stroke-width="1.5" />
+                
+                <!-- 2. Manto Superior (Incluye Litosfera y Astenosfera según el diagrama) -->
+                <path id="manto_superior" class="layer-path" d="M 212.5 100 Q 400 120 587.5 100 L 554.1 180 Q 400 195 245.9 180 Z" fill="#9a3412" stroke="#292524" stroke-width="1.5" />
+                
+                <!-- 3. Manto Inferior (Mesosfera) -->
+                <path id="manto_inferior" class="layer-path" d="M 245.9 180 Q 400 195 554.1 180 L 479.1 360 Q 400 370 320.9 360 Z" fill="#ea580c" stroke="#292524" stroke-width="1.5" />
+                
+                <!-- 4. Núcleo Externo -->
+                <path id="nucleo_externo" class="layer-path" d="M 320.9 360 Q 400 370 479.1 360 L 429.1 480 Q 400 485 370.9 480 Z" fill="#fcd34d" stroke="#292524" stroke-width="1.5" />
+                
+                <!-- 5. Núcleo Interno -->
+                <path id="nucleo_interno" class="layer-path" d="M 370.9 480 Q 400 485 429.1 480 L 400 550 Z" fill="#c2410c" stroke="#292524" stroke-width="1.5" filter="url(#shadow)" />
+
+                <!-- ================= TEXTOS Y LÍNEAS INDICADORAS ================= -->
+                
+                <!-- Textos de Profundidad (Centro) -->
+                <text x="400" y="112" text-anchor="middle" class="depth-text">-100 km (60 mi)</text>
+                <text x="400" y="190" text-anchor="middle" class="depth-text">-700 km (430 mi)</text>
+                <text x="400" y="365" text-anchor="middle" class="depth-text">2900 km (1800 mi)</text>
+                <text x="400" y="482" text-anchor="middle" class="depth-text">5150 km (3200 mi)</text>
+                <text x="400" y="540" text-anchor="middle" class="depth-text">6370 km (3960 mi)</text>
+
+                <!-- Etiquetas Izquierda -->
+                <!-- Corteza -->
+                <polyline points="190,85 140,85" class="indicator-line" />
+                <text x="130" y="90" text-anchor="end" class="diagram-text">CORTEZA</text>
+                
+                <!-- Manto (Llave/Corchete lateral) -->
+                <polyline points="175,130 155,130 155,320 220,320" class="indicator-line" />
+                <text x="140" y="230" text-anchor="end" class="diagram-text text-lg">MANTO</text>
+
+                <!-- Núcleo (Llave/Corchete lateral) -->
+                <polyline points="290,400 270,400 270,520 370,520" class="indicator-line" />
+                <text x="255" y="465" text-anchor="end" class="diagram-text text-lg">NÚCLEO</text>
+
+                <!-- Etiquetas Derecha -->
+                <!-- Océano -->
+                <polyline points="570,60 620,60" class="indicator-line" />
+                <text x="630" y="65" text-anchor="start" class="diagram-text">OCÉANO</text>
+
+                <!-- Litosfera -->
+                <polyline points="595,95 620,95" class="indicator-line" />
+                <text x="630" y="100" text-anchor="start" class="diagram-text">LITOSFERA</text>
+
+                <!-- Astenosfera -->
+                <polyline points="575,130 620,130" class="indicator-line" />
+                <text x="630" y="135" text-anchor="start" class="diagram-text">ASTENOSFERA</text>
+
+                <!-- Mesosfera -->
+                <text x="540" y="280" text-anchor="start" class="diagram-text">MESOSFERA</text>
+
+                <!-- Núcleo Externo -->
+                <text x="480" y="420" text-anchor="start" class="diagram-text">NÚCLEO EXTERNO</text>
+
+                <!-- Núcleo Interno -->
+                <text x="440" y="525" text-anchor="start" class="diagram-text">NÚCLEO INTERNO</text>
+
+            </svg>
+        </div>
+
+        <!-- Panel de Información -->
+        <div id="info-panel" class="info-panel rounded-2xl p-8 min-h-[460px] flex flex-col relative overflow-hidden border-l-4 border-l-slate-300">
+            
+            <!-- Estado Inicial -->
+            <div id="default-state" class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-white z-10">
+                <svg class="w-16 h-16 text-slate-200 mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                <h2 class="text-2xl font-bold text-slate-400 mb-2">Selecciona una capa</h2>
+                <p class="text-slate-500">Pasa el cursor sobre el diagrama de la izquierda para ver las propiedades de cada estrato terrestre.</p>
+            </div>
+
+            <!-- Estado con Datos -->
+            <div id="info-state" class="hidden flex-col h-full z-10 opacity-0 transition-opacity duration-300">
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="layer-title" class="text-3xl font-bold text-slate-800 uppercase tracking-tight">Capa</h2>
+                        <span id="layer-badge" class="px-4 py-1 text-xs font-bold uppercase tracking-widest rounded-full border">
+                            ESTADO
+                        </span>
+                    </div>
+                    <div id="layer-divider" class="h-1 w-16 rounded-full mb-6"></div>
+                    <p id="layer-desc" class="text-slate-600 leading-relaxed text-[1.05rem]">
+                        Descripción de la capa seleccionada.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-auto">
+                    <!-- Tarjeta: Profundidad -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                            Profundidad
+                        </span>
+                        <p id="layer-depth" class="text-slate-700 font-bold text-lg">0 km</p>
+                    </div>
+
+                    <!-- Tarjeta: Temperatura -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            Temperatura
+                        </span>
+                        <p id="layer-temp" class="text-slate-700 font-bold text-lg">0 °C</p>
+                    </div>
+
+                    <!-- Tarjeta: Composición -->
+                    <div class="col-span-2 bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            Composición Principal
+                        </span>
+                        <p id="layer-comp" class="text-slate-700 font-medium">Elementos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Marca de agua decorativa -->
+            <svg class="absolute -bottom-10 -right-10 w-48 h-48 text-slate-50 opacity-50 pointer-events-none transform rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path></svg>
+        </div>
+    </main>
+
+    <script>
+        // Datos científicos sincronizados con el nuevo diseño
+        const geosferaData = {
+            corteza: {
+                name: "Corteza",
+                state: "Sólido Rígido",
+                depth: "0 a -100 km",
+                temp: "Hasta 870 °C",
+                comp: "Rocas silicatadas (Granito en continentes, Basalto en océanos).",
+                desc: "Es la capa más externa, fría y delgada. Junto con la parte superior del manto forma la Litosfera. Se encuentra dividida en placas tectónicas.",
+                themeColor: "#78716c", /* Stone/Gris */
+                badgeClass: "bg-stone-100 text-stone-700 border-stone-300"
+            },
+            manto_superior: {
+                name: "Manto Superior",
+                state: "Plástico / Maleable",
+                depth: "100 a -700 km",
+                temp: "870 °C - 1,000 °C",
+                comp: "Magma silicatado, rico en hierro y magnesio.",
+                desc: "Incluye la Astenosfera. Sus materiales se comportan de forma plástica y fluyen lentamente, lo que permite el movimiento de las placas tectónicas superiores.",
+                themeColor: "#9a3412", /* Naranja Oscuro/Marrón */
+                badgeClass: "bg-orange-50 text-orange-800 border-orange-200"
+            },
+            manto_inferior: {
+                name: "Mesosfera",
+                state: "Sólido",
+                depth: "700 a -2,900 km",
+                temp: "1,000 °C - 3,700 °C",
+                comp: "Minerales densos (Perovskita, Magnesiowüstita).",
+                desc: "Conocida también como Manto Inferior. A pesar de las altas temperaturas, el material es sólido debido a las presiones extremas de las capas superiores.",
+                themeColor: "#ea580c", /* Naranja Vivo */
+                badgeClass: "bg-orange-100 text-orange-700 border-orange-300"
+            },
+            nucleo_externo: {
+                name: "Núcleo Externo",
+                state: "Líquido",
+                depth: "2,900 a -5,150 km",
+                temp: "4,400 °C - 6,100 °C",
+                comp: "Aleación de Hierro y Níquel en estado líquido.",
+                desc: "Las violentas corrientes de convección de este metal fundido generan el campo magnético de la Tierra, actuando como un escudo contra la radiación solar.",
+                themeColor: "#f59e0b", /* Ámbar/Amarillo */
+                badgeClass: "bg-amber-100 text-amber-700 border-amber-300"
+            },
+            nucleo_interno: {
+                name: "Núcleo Interno",
+                state: "Sólido Cristalino",
+                depth: "5,150 a -6,370 km",
+                temp: "Hasta 6,000 °C",
+                comp: "Hierro (aprox. 80%) y Níquel puros.",
+                desc: "El centro geológico. Su temperatura es casi igual a la de la superficie del Sol, pero las increíbles presiones evitan que se funda, manteniéndolo en estado sólido.",
+                themeColor: "#c2410c", /* Rojo/Naranja Oscuro */
+                badgeClass: "bg-red-50 text-red-700 border-red-200"
+            }
+        };
+
+        // DOM Elements
+        const layers = document.querySelectorAll('.layer-path');
+        const defaultState = document.getElementById('default-state');
+        const infoState = document.getElementById('info-state');
+        const infoPanel = document.getElementById('info-panel');
+        
+        const uiTitle = document.getElementById('layer-title');
+        const uiBadge = document.getElementById('layer-badge');
+        const uiDivider = document.getElementById('layer-divider');
+        const uiDesc = document.getElementById('layer-desc');
+        const uiDepth = document.getElementById('layer-depth');
+        const uiTemp = document.getElementById('layer-temp');
+        const uiComp = document.getElementById('layer-comp');
+
+        // Lógica de actualización
+        function updateDashboard(layerId) {
+            const data = geosferaData[layerId];
+            if(!data) return;
+
+            // Ocultar placeholder
+            defaultState.style.display = 'none';
+            infoState.classList.remove('hidden');
+            
+            // Animación suave de aparición
+            setTimeout(() => {
+                infoState.classList.remove('opacity-0');
+                infoState.classList.add('opacity-100');
+            }, 20);
+
+            // Poblar datos
+            uiTitle.textContent = data.name;
+            uiTitle.style.color = data.themeColor;
+            
+            uiDivider.style.backgroundColor = data.themeColor;
+
+            uiBadge.textContent = data.state;
+            uiBadge.className = `px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full border ${data.badgeClass}`;
+            
+            uiDesc.textContent = data.desc;
+            uiDepth.textContent = data.depth;
+            uiTemp.textContent = data.temp;
+            uiComp.textContent = data.comp;
+
+            // Cambiar color del borde izquierdo del panel para hacer juego
+            infoPanel.style.borderLeftColor = data.themeColor;
+        }
+
+        // Eventos
+        layers.forEach(layer => {
+            layer.addEventListener('mouseenter', (e) => {
+                layers.forEach(l => l.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                // Mueve el elemento SVG al final para que su trazo (stroke) 
+                // blanco brillante se dibuje por encima de las capas adyacentes
+                e.target.parentNode.appendChild(e.target); 
+
+                updateDashboard(e.target.id);
+            });
+
+            // Soporte para móviles
+            layer.addEventListener('click', (e) => {
+                layers.forEach(l => l.classList.remove('active'));
+                e.target.classList.add('active');
+                e.target.parentNode.appendChild(e.target); 
+                updateDashboard(e.target.id);
+            });
+        });
+
+    </script>
+</body>
+</html>
